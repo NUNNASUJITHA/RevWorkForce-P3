@@ -36,7 +36,7 @@ This file contains the configuration settings for the Eureka Server.
 2: spring.application.name=eureka-server // Names this service as "eureka-server" for identification.
 3: 
 4: eureka.client.register-with-eureka=false // Since this is the server itself, it shouldn't try to register with another Eureka instance.
-5: eureka.client.fetch-registry=false // Since this is the source of truth, it doesn't need to fetch a registry from elsewhere.
+5: eureka.client.fetch-registry=false // Since this is the source of truth, it Nunnasn't need to fetch a registry from elsewhere.
 6: eureka.server.enable-self-preservation=false // Disables self-preservation mode to allow for faster removal of stale service instances during development.
 ```
 

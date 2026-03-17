@@ -28,11 +28,17 @@ public class LeaveController {
     // Helper to build userId -> fullName map
     private Map<Long, String> getUserNames() {
         try {
-            return userServiceClient.getEmployeeDirectory().stream()
+            List<Map<String, Object>> directory = userServiceClient.getEmployeeDirectory();
+            if (directory == null) return Map.of();
+            
+            return directory.stream()
                 .collect(Collectors.toMap(
-                    u -> Long.valueOf(u.get("id").toString()),
                     u -> {
-                        if (u.containsKey("name")) return u.get("name").toString();
+                        Object id = u.get("id");
+                        return id != null ? Long.valueOf(id.toString()) : -1L;
+                    },
+                    u -> {
+                        if (u.containsKey("name") && u.get("name") != null) return u.get("name").toString();
                         String f = u.getOrDefault("firstName", "").toString();
                         String l = u.getOrDefault("lastName", "").toString();
                         return (f + " " + l).trim();

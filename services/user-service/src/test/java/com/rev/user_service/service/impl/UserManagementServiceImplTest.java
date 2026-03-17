@@ -58,8 +58,8 @@ public class UserManagementServiceImplTest {
                 .id(1L)
                 .employeeId("EMP001")
                 .email("test@rev.com")
-                .firstName("John")
-                .lastName("Doe")
+                .firstName("Sujitha")
+                .lastName("Nunna")
                 .role(Role.EMPLOYEE)
                 .password("encoded")
                 .active(true)
@@ -67,8 +67,8 @@ public class UserManagementServiceImplTest {
 
         createRequest = new CreateUserRequest();
         createRequest.setEmail("test@rev.com");
-        createRequest.setFirstName("John");
-        createRequest.setLastName("Doe");
+        createRequest.setFirstName("Sujitha");
+        createRequest.setLastName("Nunna");
         createRequest.setPassword("password");
         createRequest.setRole(Role.EMPLOYEE);
     }
@@ -83,7 +83,7 @@ public class UserManagementServiceImplTest {
         UserResponse response = userManagementService.createUser(createRequest);
 
         assertNotNull(response);
-        assertEquals("John Doe", response.getName());
+        assertEquals("SujithaNunna", response.getName());
         verify(userRepository).save(any(User.class));
         verify(leaveServiceClient, atLeastOnce()).assignBalance(any());
     }
@@ -102,7 +102,7 @@ public class UserManagementServiceImplTest {
         UserResponse response = userManagementService.getUserById(1L);
 
         assertNotNull(response);
-        assertEquals("John Doe", response.getName());
+        assertEquals("SujithaNunna", response.getName());
     }
 
     @Test
@@ -115,7 +115,7 @@ public class UserManagementServiceImplTest {
     @Test
     void updateUser_Success() {
         UpdateUserRequest updateRequest = new UpdateUserRequest();
-        updateRequest.setFirstName("Johnny");
+        updateRequest.setFirstName("Sujithany");
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(userRepository.save(any(User.class))).thenReturn(user);
@@ -163,6 +163,6 @@ public class UserManagementServiceImplTest {
         List<com.rev.user_service.dto.response.EmployeeDirectoryResponse> directory = userManagementService.getEmployeeDirectory();
         
         assertFalse(directory.isEmpty());
-        assertEquals("John Doe", directory.get(0).getName());
+        assertEquals("SujithaNunna", directory.get(0).getName());
     }
 }

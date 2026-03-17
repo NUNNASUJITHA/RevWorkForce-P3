@@ -5,6 +5,7 @@ echo ========================================
 echo.
 
 echo Stopping all Java processes (Spring Boot services)...
+taskkill /F /IM java.exe /T 2>nul
 taskkill /F /FI "WINDOWTITLE eq Config Server*" 2>nul
 taskkill /F /FI "WINDOWTITLE eq Eureka Server*" 2>nul
 taskkill /F /FI "WINDOWTITLE eq User Service*" 2>nul
@@ -16,6 +17,7 @@ taskkill /F /FI "WINDOWTITLE eq Reporting Service*" 2>nul
 taskkill /F /FI "WINDOWTITLE eq API Gateway*" 2>nul
 
 echo Stopping Frontend (Node/Angular)...
+taskkill /F /IM node.exe /T 2>nul
 taskkill /F /FI "WINDOWTITLE eq RevWorkforce UI*" 2>nul
 
 echo Killing any orphaned Java processes on service ports...

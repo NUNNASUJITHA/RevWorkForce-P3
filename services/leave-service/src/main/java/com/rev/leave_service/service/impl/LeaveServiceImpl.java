@@ -92,15 +92,20 @@ public class LeaveServiceImpl implements LeaveService {
 
     private void notifyStakeholders(Long userId, LocalDate start, LocalDate end) {
         try {
+            Map<String, Object> applicant = userServiceClient.getUserById(userId);
+            String applicantName = applicant != null ? (applicant.get("firstName") + " " + applicant.get("lastName")) : "An employee";
+
             Map<String, Object> manager = userServiceClient.getManager(userId);
             if (manager != null && manager.containsKey("id")) {
                 Map<String, Object> notification = new HashMap<>();
                 notification.put("userId", Long.valueOf(manager.get("id").toString()));
-                notification.put("message", "New leave request for " + start + " to " + end);
+                notification.put("message", "New leave request from " + applicantName + " for " + start + " to " + end);
                 notification.put("type", "LEAVE_APPLIED");
                 notificationServiceClient.createNotification(notification);
             }
-        } catch (Exception e) {}
+        } catch (Exception e) {
+            System.err.println("Failed to send leave notification: " + e.getMessage());
+        }
     }
 
     @Override

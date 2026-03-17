@@ -131,15 +131,17 @@ export class DashboardComponent implements OnInit {
           console.log('Notifications loaded:', data);
           const notifs = Array.isArray(data) ? data : (data?.data || []);
           this.notifications.set(notifs.slice(0, 5));
+          this.isLoading.set(false);
         },
         error: (err: any) => {
           console.error('Error loading notifications:', err);
           this.notifications.set([]);
+          this.isLoading.set(false);
         }
       });
+    } else {
+      this.isLoading.set(false);
     }
-
-    this.isLoading.set(false);
   }
 
   async cancelLeave(id: number) {

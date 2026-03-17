@@ -14,48 +14,54 @@ if errorlevel 1 (
     echo.
 )
 
-set MYSQL_PASSWORD=Root@1323
+set MYSQL_PASSWORD=Suji@123
 
 echo [1/10] Starting Infrastructure: Config Server...
-start "Config Server" cmd /k "cd infrastructure\config-server && mvn spring-boot:run"
+start "Config Server" cmd /k "cd infrastructure\config-server && mvnw.cmd spring-boot:run"
 timeout /t 30 /nobreak
 
 echo [2/10] Starting Infrastructure: Eureka Server...
-start "Eureka Server" cmd /k "cd infrastructure\eureka-server && mvn spring-boot:run"
+start "Eureka Server" cmd /k "cd infrastructure\eureka-server && mvnw.cmd spring-boot:run"
 timeout /t 30 /nobreak
 
 echo [3/10] Starting Infrastructure: API Gateway...
-start "API Gateway" cmd /k "cd infrastructure\api-gateway && mvn spring-boot:run"
+start "API Gateway" cmd /k "cd infrastructure\api-gateway && mvnw.cmd spring-boot:run"
 timeout /t 20 /nobreak
 
 
 echo [4/10] Starting Service: User Service...
-start "User Service" cmd /k "cd services\user-service && mvn spring-boot:run"
+start "User Service" cmd /k "cd services\user-service && mvnw.cmd spring-boot:run"
 timeout /t 15 /nobreak
 
 echo [5/10] Starting Service: Notification Service...
-start "Notification Service" cmd /k "cd services\notification-service && mvn spring-boot:run"
+start "Notification Service" cmd /k "cd services\notification-service && mvnw.cmd spring-boot:run"
 timeout /t 10 /nobreak
 
 echo [6/10] Starting Service: Employee Management Service...
-start "Employee Management Service" cmd /k "cd services\employee-management-service && mvn spring-boot:run"
+start "Employee Management Service" cmd /k "cd services\employee-management-service && mvnw.cmd spring-boot:run"
 timeout /t 10 /nobreak
 
 echo [7/10] Starting Service: Leave Service...
-start "Leave Service" cmd /k "cd services\leave-service && mvn spring-boot:run"
+start "Leave Service" cmd /k "cd services\leave-service && mvnw.cmd spring-boot:run"
 timeout /t 10 /nobreak
 
 echo [8/10] Starting Service: Performance Service...
-start "Performance Service" cmd /k "cd services\performance-service && mvn spring-boot:run"
+start "Performance Service" cmd /k "cd services\performance-service && mvnw.cmd spring-boot:run"
 timeout /t 10 /nobreak
 
 echo [9/10] Starting Service: Reporting Service...
-start "Reporting Service" cmd /k "cd services\reporting-service && mvn spring-boot:run"
+start "Reporting Service" cmd /k "cd services\reporting-service && mvnw.cmd spring-boot:run"
 timeout /t 10 /nobreak
 
 
 echo [10/10] Starting Frontend: Angular UI...
-start "RevWorkforce UI" cmd /k "cd frontend\revworkforce-ui && npm start"
+cd frontend\revworkforce-ui
+if not exist node_modules (
+    echo [INFO] node_modules not found. Installing dependencies...
+    call npm install
+)
+start "RevWorkforce UI" cmd /k "npm start"
+cd ..\..
 
 echo.
 echo ========================================
@@ -66,7 +72,7 @@ echo Dashboard/Links:
 echo ----------------------------------------
 echo Config Server:      http://localhost:8888
 echo Eureka Dashboard:   http://localhost:8761
-echo API Gateway:        http://localhost:8080
+echo API Gateway:        http://localhost:8090
 echo Frontend Platform:  http://localhost:4200
 echo.
 echo Microservice Ports:

@@ -34,8 +34,11 @@ public class PerformanceReview extends BaseEntity {
     private int selfRating;
     private int managerRating;
 
-    @com.fasterxml.jackson.annotation.JsonProperty("feedback")
+    @com.fasterxml.jackson.annotation.JsonProperty("managerFeedback")
     private String managerFeedback;
+ 
+    @com.fasterxml.jackson.annotation.JsonProperty("feedback")
+    public String getFeedbackLegacy() { return managerFeedback; }
 
     @Enumerated(EnumType.STRING)
     private ReviewStatus status = ReviewStatus.DRAFT;

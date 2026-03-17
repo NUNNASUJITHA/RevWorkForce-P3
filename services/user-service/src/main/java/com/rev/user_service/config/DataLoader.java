@@ -19,7 +19,7 @@ public class DataLoader implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if (userRepository.count() == 0) {
-            
+
             // Karthik Nalla - ADMIN
             User karthik = new User();
             karthik.setEmployeeId("EMP001");
@@ -54,23 +54,23 @@ public class DataLoader implements CommandLineRunner {
             chaithanya.setJoiningDate(LocalDate.now());
             userRepository.save(chaithanya);
 
-            // John Doe - EMPLOYEE
-            User john = new User();
-            john.setEmployeeId("EMP003");
-            john.setEmail("john@revworkforce.com");
-            john.setFirstName("John");
-            john.setLastName("Doe");
-            john.setPassword(passwordEncoder.encode("admin123"));
-            john.setPhone("9876543212");
-            john.setDepartment("HR");
-            john.setDesignation("Software Engineer");
-            john.setDepartmentId(1L);
-            john.setDesignationId(2L);
-            john.setManagerId(2L); // Managed by Chaithanya
-            john.setRole(Role.EMPLOYEE);
-            john.setActive(true);
-            john.setJoiningDate(LocalDate.now());
-            userRepository.save(john);
+            // Sujitha Nunna - EMPLOYEE
+            User sujitha = new User();
+            sujitha.setEmployeeId("EMP003");
+            sujitha.setEmail("sujitha@revworkforce.com");
+            sujitha.setFirstName("Sujitha");
+            sujitha.setLastName("Nunna");
+            sujitha.setPassword(passwordEncoder.encode("admin123"));
+            sujitha.setPhone("9876543212");
+            sujitha.setDepartment("HR");
+            sujitha.setDesignation("Software Engineer");
+            sujitha.setDepartmentId(1L);
+            sujitha.setDesignationId(2L);
+            sujitha.setManagerId(2L); // Managed by Chaithanya (Id may vary, but seeding usually starts at 1)
+            sujitha.setRole(Role.EMPLOYEE);
+            sujitha.setActive(true);
+            sujitha.setJoiningDate(LocalDate.now());
+            userRepository.save(sujitha);
         } else {
             // Ensure live DB data is updated if already seeded
             userRepository.findByEmail("karthik@revworkforce.com").ifPresent(k -> {
@@ -78,6 +78,16 @@ public class DataLoader implements CommandLineRunner {
                     k.setDesignation("Admin");
                     k.setRole(Role.ADMIN);
                     userRepository.save(k);
+                }
+            });
+
+            // Ensure EMP003 is updated to Sujitha Nunna if it exists
+            userRepository.findByEmployeeId("EMP003").ifPresent(user -> {
+                if (!"Sujitha".equals(user.getFirstName()) || !"sujitha@revworkforce.com".equalsIgnoreCase(user.getEmail())) {
+                    user.setFirstName("Sujitha");
+                    user.setLastName("Nunna");
+                    user.setEmail("sujitha@revworkforce.com");
+                    userRepository.save(user);
                 }
             });
         }

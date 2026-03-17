@@ -5,7 +5,7 @@ services:
     image: mysql:8.0
     container_name: revworkforce-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: Root@1323
+      MYSQL_ROOT_PASSWORD: Suji@123
       MYSQL_DATABASE: user_db
     ports:
       - "3306:3306"
@@ -21,12 +21,18 @@ services:
       retries: 5
 
   config-server:
+    image: sujithanunna/config-server:latest
     build: ./infrastructure/config-server
     container_name: config-server
     ports:
       - "8888:8888"
     networks:
       - revworkforce-network
+    volumes:
+      - ./config-repo-files:/config-repo-files
+    environment:
+      - SPRING_PROFILES_ACTIVE=native
+      - SPRING_CLOUD_CONFIG_SERVER_NATIVE_SEARCH_LOCATIONS=file:/config-repo-files/
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8888/actuator/health"]
       interval: 10s
@@ -34,6 +40,7 @@ services:
       retries: 5
 
   eureka-server:
+    image: sujithanunna/eureka-server:latest
     build: ./infrastructure/eureka-server
     container_name: eureka-server
     ports:
@@ -50,12 +57,13 @@ services:
       retries: 5
 
   user-service:
+    image: sujithanunna/user-service:latest
     build: ./services/user-service
     container_name: user-service
     ports:
       - "8081:8081"
     environment:
-      MYSQL_PASSWORD: Root@1323
+      MYSQL_PASSWORD: Suji@123
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/user_db
     depends_on:
       mysql:
@@ -68,12 +76,13 @@ services:
       - revworkforce-network
 
   notification-service:
+    image: sujithanunna/notification-service:latest
     build: ./services/notification-service
     container_name: notification-service
     ports:
       - "8085:8085"
     environment:
-      MYSQL_PASSWORD: Root@1323
+      MYSQL_PASSWORD: Suji@123
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/notification_db
     depends_on:
       mysql:
@@ -86,12 +95,13 @@ services:
       - revworkforce-network
 
   employee-management-service:
+    image: sujithanunna/employee-management-service:latest
     build: ./services/employee-management-service
     container_name: employee-management-service
     ports:
       - "8084:8084"
     environment:
-      MYSQL_PASSWORD: Root@1323
+      MYSQL_PASSWORD: Suji@123
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/employee_mgmt_db
     depends_on:
       mysql:
@@ -106,12 +116,13 @@ services:
       - revworkforce-network
 
   leave-service:
+    image: sujithanunna/leave-service:latest
     build: ./services/leave-service
     container_name: leave-service
     ports:
       - "8082:8082"
     environment:
-      MYSQL_PASSWORD: Root@1323
+      MYSQL_PASSWORD: Suji@123
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/leave_db
     depends_on:
       mysql:
@@ -128,12 +139,13 @@ services:
       - revworkforce-network
 
   performance-service:
+    image: sujithanunna/performance-service:latest
     build: ./services/performance-service
     container_name: performance-service
     ports:
       - "8083:8083"
     environment:
-      MYSQL_PASSWORD: Root@1323
+      MYSQL_PASSWORD: Suji@123
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/performance_db
     depends_on:
       mysql:
@@ -150,12 +162,13 @@ services:
       - revworkforce-network
 
   reporting-service:
+    image: sujithanunna/reporting-service:latest
     build: ./services/reporting-service
     container_name: reporting-service
     ports:
       - "8086:8086"
     environment:
-      MYSQL_PASSWORD: Root@1323
+      MYSQL_PASSWORD: Suji@123
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/reporting_db
     depends_on:
       mysql:
@@ -174,6 +187,7 @@ services:
       - revworkforce-network
 
   api-gateway:
+    image: sujithanunna/api-gateway:latest
     build: ./infrastructure/api-gateway
     container_name: api-gateway
     ports:
@@ -199,6 +213,7 @@ services:
       - revworkforce-network
 
   revworkforce-ui:
+    image: sujithanunna/revworkforce-ui:latest
     build: ./frontend/revworkforce-ui
     container_name: revworkforce-ui
     ports:

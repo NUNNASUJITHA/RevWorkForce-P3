@@ -20,7 +20,7 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        
+
         // Leave Types
         if (leaveTypeRepository.count() == 0) {
             createLeaveType("Casual Leave", 10);
@@ -28,11 +28,11 @@ public class DataLoader implements CommandLineRunner {
             createLeaveType("Paid Leave", 12);
         }
 
-        // Leave Balances for Karthik (1), Chaithanya (2), John (3)
+        // Leave Balances for Karthik (1), Chaithanya (2), Sujitha(3)
         if (leaveBalanceRepository.count() == 0) {
             List<Long> userIds = List.of(1L, 2L, 3L);
             List<LeaveType> types = leaveTypeRepository.findAll();
-            
+
             for (Long userId : userIds) {
                 for (LeaveType type : types) {
                     LeaveBalance balance = new LeaveBalance();
@@ -57,17 +57,22 @@ public class DataLoader implements CommandLineRunner {
 
         // Leave Applications
         if (leaveRepository.count() == 0) {
-            // John Doe (3) leaves
-            createLeave(3L, 1L, LocalDate.now().minusDays(10), LocalDate.now().minusDays(8), "Family function", LeaveStatus.APPROVED, 2L);
-            createLeave(3L, 2L, LocalDate.now().plusDays(5), LocalDate.now().plusDays(6), "Medical checkup", LeaveStatus.PENDING, 2L);
+            // SujithaNunna (3) leaves
+            createLeave(3L, 1L, LocalDate.now().minusDays(10), LocalDate.now().minusDays(8), "Family function",
+                    LeaveStatus.APPROVED, 2L);
+            createLeave(3L, 2L, LocalDate.now().plusDays(5), LocalDate.now().plusDays(6), "Medical checkup",
+                    LeaveStatus.PENDING, 2L);
 
             // Chaithanya (2) leaves
-            createLeave(2L, 3L, LocalDate.now().minusDays(5), LocalDate.now().minusDays(3), "Vacation", LeaveStatus.APPROVED, null);
-            createLeave(2L, 1L, LocalDate.now().plusDays(10), LocalDate.now().plusDays(11), "Personal work", LeaveStatus.PENDING, null);
+            createLeave(2L, 3L, LocalDate.now().minusDays(5), LocalDate.now().minusDays(3), "Vacation",
+                    LeaveStatus.APPROVED, null);
+            createLeave(2L, 1L, LocalDate.now().plusDays(10), LocalDate.now().plusDays(11), "Personal work",
+                    LeaveStatus.PENDING, null);
 
             // Karthik (1) leaves
-            createLeave(1L, 2L, LocalDate.now().minusDays(20), LocalDate.now().minusDays(19), "Fever", LeaveStatus.APPROVED, null);
-            
+            createLeave(1L, 2L, LocalDate.now().minusDays(20), LocalDate.now().minusDays(19), "Fever",
+                    LeaveStatus.APPROVED, null);
+
             Leave rejected = new Leave();
             rejected.setUserId(1L);
             rejected.setLeaveTypeId(1L);
@@ -94,7 +99,8 @@ public class DataLoader implements CommandLineRunner {
         holidayRepository.save(h);
     }
 
-    private void createLeave(Long userId, Long typeId, LocalDate start, LocalDate end, String reason, LeaveStatus status, Long managerId) {
+    private void createLeave(Long userId, Long typeId, LocalDate start, LocalDate end, String reason,
+            LeaveStatus status, Long managerId) {
         Leave l = new Leave();
         l.setUserId(userId);
         l.setLeaveTypeId(typeId);

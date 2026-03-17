@@ -5,6 +5,7 @@ import com.rev.leave_service.client.ReportingServiceClient;
 import com.rev.leave_service.client.UserServiceClient;
 import com.rev.leave_service.entity.*;
 import com.rev.leave_service.repository.*;
+import com.rev.leave_service.service.impl.LeaveServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,9 +37,15 @@ public class LeaveServiceTest {
     private NotificationServiceClient notificationServiceClient;
     @Mock
     private ReportingServiceClient reportingServiceClient;
+    @Mock
+    private HolidayService holidayService;
+    @Mock
+    private LeaveTypeService leaveTypeService;
+    @Mock
+    private LeaveReportService leaveReportService;
 
     @InjectMocks
-    private LeaveService leaveService;
+    private LeaveServiceImpl leaveService;
 
     private Leave leave;
     private LeaveBalance balance;
@@ -63,6 +70,9 @@ public class LeaveServiceTest {
 
     @Test
     void applyLeave_Success() {
+        Map<String, Object> manager = new HashMap<>();
+        manager.put("id", 100L);
+        when(userServiceClient.getManager(10L)).thenReturn(manager);
         when(leaveBalanceRepository.findByUserIdAndLeaveTypeId(10L, 1L)).thenReturn(Optional.of(balance));
         when(leaveRepository.save(any(Leave.class))).thenReturn(leave);
 
@@ -78,8 +88,8 @@ public class LeaveServiceTest {
         balance.setRemainingDays(0);
         when(leaveBalanceRepository.findByUserIdAndLeaveTypeId(10L, 1L)).thenReturn(Optional.of(balance));
 
-        assertThrows(RuntimeException.class, () -> 
-            leaveService.applyLeave(10L, 1L, LocalDate.now(), LocalDate.now(), "Vacation"));
+        assertThrows(RuntimeException.class,
+                () -> leaveService.applyLeave(10L, 1L, LocalDate.now(), LocalDate.now(), "Vacation"));
     }
 
     @Test
@@ -129,8 +139,7 @@ public class LeaveServiceTest {
     void createLeaveType_Success() {
         LeaveType type = new LeaveType();
         type.setName("Annual");
-        when(leaveTypeRepository.existsByName("Annual")).thenReturn(false);
-        when(leaveTypeRepository.save(any())).thenReturn(type);
+        when(leaveTypeService.createLeaveType("Annual", 15)).thenReturn(type);
 
         LeaveType result = leaveService.createLeaveType("Annual", 15);
 

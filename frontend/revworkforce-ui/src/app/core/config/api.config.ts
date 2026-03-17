@@ -1,7 +1,7 @@
 // API Configuration for Microservices Architecture
 export const API_CONFIG = {
   // API Gateway (single entry point for all microservices)
-  GATEWAY_URL: 'http://localhost:8080',
+  GATEWAY_URL: 'http://localhost:8090',
   
   // Auth Service endpoints
   AUTH: {

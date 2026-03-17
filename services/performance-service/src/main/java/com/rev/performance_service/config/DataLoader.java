@@ -16,7 +16,7 @@ public class DataLoader implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         if (reviewRepository.count() == 0) {
-            // John Doe (3)
+            // SujithaNunna (3)
             PerformanceReview review1 = new PerformanceReview();
             review1.setUserId(3L);
             review1.setYear(2026);
@@ -29,7 +29,7 @@ public class DataLoader implements CommandLineRunner {
         }
 
         if (goalRepository.count() == 0) {
-            // John Doe (3)
+            // SujithaNunna (3)
             Goal goal1 = new Goal();
             goal1.setUserId(3L);
             goal1.setTitle("Optimize Service Discovery");
@@ -37,7 +37,7 @@ public class DataLoader implements CommandLineRunner {
             goal1.setProgress(50);
             goal1.setStatus(GoalStatus.IN_PROGRESS);
             goalRepository.save(goal1);
-            
+
             // Chaithanya (2)
             Goal goal2 = new Goal();
             goal2.setUserId(2L);
